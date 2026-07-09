@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumpleaños de Matheo Abraham - La Granja</title>
+    
+    <!-- Playful Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --red-barn: #d9381e;
+            --sky-blue: #7cd3f7;
+            --grass-green: #6bc235;
+            --sun-yellow: #ffcf33;
+            --wood-color: #8b5a2b;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--sky-blue);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- FARM BACKGROUND --- */
+        .farm-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: linear-gradient(to bottom, #7cd3f7 0%, #bce6fb 60%, #87ceeb 100%);
+            overflow: hidden;
+        }
+
+        /* Sun */
+        .sun {
+            position: absolute;
+            top: 5%;
+            right: 10%;
+            width: 120px;
+            height: 120px;
+            background: var(--sun-yellow);
+            border-radius: 50%;
+            box-shadow: 0 0 50px var(--sun-yellow), 0 0 100px var(--sun-yellow);
+            animation: pulse-sun 4s infinite alternate;
+        }
+
+        @keyframes pulse-sun {
+            0% { transform: scale(1); box-shadow: 0 0 50px var(--sun-yellow), 0 0 100px var(--sun-yellow); }
+            100% { transform: scale(1.1); box-shadow: 0 0 60px var(--sun-yellow), 0 0 120px var(--sun-yellow); }
+        }
+
+        /* Clouds */
+        .cloud {
+            position: absolute;
+            background: #fff;
+            border-radius: 50px;
+            opacity: 0.9;
+            animation: move-clouds linear infinite;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+        }
+        .cloud1 { top: 15%; width: 150px; height: 50px; animation-duration: 30s; }
+        .cloud1::before { width: 70px; height: 70px; top: -30px; left: 20px; }
+        .cloud1::after { width: 50px; height: 50px; top: -20px; right: 20px; }
+
+        .cloud2 { top: 30%; width: 100px; height: 35px; animation-duration: 20s; animation-delay: -10s; }
+        .cloud2::before { width: 50px; height: 50px; top: -20px; left: 15px; }
+        .cloud2::after { width: 35px; height: 35px; top: -15px; right: 15px; }
+
+        @keyframes move-clouds {
+            0% { left: -200px; }
+            100% { left: 100vw; }
+        }
+
+        /* Hills */
+        .hills {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40vh;
+            background: var(--grass-green);
+            z-index: -1;
+            /* SVG curve for hills */
+            clip-path: ellipse(150% 100% at 50% 100%);
+            border-top: 10px solid #5ab024;
+        }
+        
+        .hills-back {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50vh;
+            background: #5ab024;
+            z-index: -2;
+            clip-path: ellipse(120% 100% at 20% 100%);
+            opacity: 0.8;
+        }
+
+        /* --- BARN DOORS (ENTRANCE) --- */
+        #door-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            display: flex;
+            transition: visibility 2s;
+            perspective: 1200px;
+            background: rgba(0,0,0,0.3); /* Dim background before opening */
+        }
+
+        .door {
+            width: 50%;
+            height: 100%;
+            background: var(--red-barn);
+            position: relative;
+            transition: transform 2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.3);
+            border: 4px solid var(--wood-color);
+            background-image: 
+                linear-gradient(90deg, rgba(255,255,255,0.05) 50%, transparent 50%),
+                linear-gradient(rgba(255,255,255,0.05) 50%, transparent 50%);
+            background-size: 50px 50px;
+        }
+
+        /* Cross beams for barn doors */
+        .door::before, .door::after {
+            content: '';
+            position: absolute;
+            background: var(--wood-color);
+        }
+        .door::before { /* Horizontal middle beam */
+            top: 50%; left: 0; right: 0; height: 10px; transform: translateY(-50%);
+        }
+        .left-door { transform-origin: left; justify-content: flex-end; }
+        .right-door { transform-origin: right; justify-content: flex-start; }
+
+        /* The X crosses */
+        .left-door::after {
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom right, transparent 48%, var(--wood-color) 48%, var(--wood-color) 52%, transparent 52%),
+                        linear-gradient(to top right, transparent 48%, var(--wood-color) 48%, var(--wood-color) 52%, transparent 52%);
+            z-index: 1;
+        }
+        .right-door::after {
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom right, transparent 48%, var(--wood-color) 48%, var(--wood-color) 52%, transparent 52%),
+                        linear-gradient(to top right, transparent 48%, var(--wood-color) 48%, var(--wood-color) 52%, transparent 52%);
+            z-index: 1;
+        }
+
+
+        /* Open Button */
+        .open-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10000;
+            width: 140px;
+            height: 140px;
+            background: #fff;
+            border: 5px solid var(--wood-color);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .open-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            background: var(--sun-yellow);
+        }
+
+        .open-btn .text-15 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--red-barn);
+            text-align: center;
+            line-height: 1.1;
+            transition: color 0.4s;
+            text-shadow: 1px 1px 0px #fff;
+        }
+
+        .open-btn .text-abrir {
+            font-size: 0.9rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+            color: var(--text-dark);
+            transition: color 0.4s;
+        }
+
+        /* Door Open State */
+        .doors-open .left-door { transform: rotateY(-110deg); }
+        .doors-open .right-door { transform: rotateY(110deg); }
+        .doors-open .open-btn { opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(0.1); }
+        .doors-open #door-overlay { background: transparent; visibility: hidden; transition-delay: 2s; }
+
+        /* --- GLASSMORPHISM CARD --- */
+        .invitation-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            border-radius: 30px;
+            width: 92%;
+            max-width: 600px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), inset 0 0 20px rgba(255,255,255,0.5);
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            transition: opacity 1s ease 1.2s, transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.2s;
+            z-index: 10;
+        }
+
+        .show-invitation .invitation-card {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .invite-text {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--red-barn);
+            margin-bottom: 5px;
+        }
+
+        .name {
+            font-family: 'Chewy', cursive;
+            font-size: 4rem;
+            line-height: 1.1;
+            padding: 5px 0;
+            color: var(--red-barn);
+            margin-bottom: 5px;
+            text-shadow: 3px 3px 0px #fff, 4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        .surname {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--wood-color);
+            margin-bottom: 25px;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            padding: 0 15px;
+            font-weight: 600;
+        }
+
+        .divider {
+            width: 60%;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--red-barn),
+                var(--red-barn) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            margin: 0 auto 25px;
+            border-radius: 2px;
+        }
+
+        /* Event Details */
+        .event-section {
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 15px;
+            padding: 15px;
+            border: 2px dashed var(--wood-color);
+        }
+
+        .event-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: var(--grass-green);
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 0px #fff;
+        }
+
+        .event-detail {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .event-time {
+            font-family: 'Fredoka One', cursive;
+            color: var(--red-barn);
+            font-size: 1.3rem;
+            margin-top: 10px;
+            background: var(--sun-yellow);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* RSVPs and Badges */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background: #fff;
+            border: 2px solid var(--sky-blue);
+            padding: 12px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .badge:hover {
+            transform: translateY(-3px) rotate(2deg);
+            border-color: var(--sun-yellow);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .badge span.emoji {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* RSVP Button */
+        .btn-rsvp {
+            display: inline-block;
+            background: var(--grass-green);
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            border: 3px solid #fff;
+            box-shadow: 0 10px 20px rgba(107, 194, 53, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-rsvp::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background: var(--red-barn);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-rsvp:hover::before {
+            width: 100%;
+        }
+
+        .btn-rsvp:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(217, 56, 30, 0.4);
+        }
+
+        /* Animals Animation */
+        .animal {
+            position: absolute;
+            font-size: 3.5rem;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .show-invitation .animal {
+            opacity: 1;
+        }
+
+        /* Bouncing rooster */
+        .rooster {
+            bottom: 20px;
+            left: 10%;
+            animation: bounce 2s infinite ease-in-out;
+            transition: opacity 1s 1.5s;
+        }
+        /* Moving tractor */
+        .tractor {
+            bottom: 30px;
+            right: -100px;
+            animation: drive-tractor 15s infinite linear;
+            transition: opacity 1s 1.5s;
+        }
+        /* Happy cow */
+        .cow {
+            bottom: 120px;
+            right: 15%;
+            animation: wobble 3s infinite ease-in-out;
+            transition: opacity 1s 1.8s;
+            font-size: 4.5rem;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        @keyframes drive-tractor {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-120vw); }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Music Button */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--sun-yellow);
+            border: 3px solid #fff;
+            color: var(--red-barn);
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0);
+        }
+
+        .show-invitation .music-btn {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            transition-delay: 2s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            background: var(--red-barn);
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .name { font-size: 3rem; }
+            .surname { font-size: 1.2rem; }
+            .invitation-card { padding: 30px 15px; width: 95%; border-width: 2px; }
+            .event-title { font-size: 1.3rem; }
+            .event-detail { font-size: 1rem; }
+            .event-time { font-size: 1.1rem; }
+            .badges-grid { grid-template-columns: 1fr; }
+            .cow { font-size: 3.5rem; right: 5%; bottom: 80px; }
+            .rooster { font-size: 3rem; left: 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Farm Background elements -->
+    <div class="farm-bg">
+        <div class="sun"></div>
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="hills-back"></div>
+        <div class="hills"></div>
+    </div>
+
+    <!-- Animals (shown after opening) -->
+    <div class="animal rooster">🐓</div>
+    <div class="animal cow">🐄</div>
+    <div class="animal tractor">🚜</div>
+
+    <!-- Background Music -->
+    <!-- You can replace 'granja.mp3' with a real song from La Granja de Zenón -->
+    <audio id="bg-music" src="🥳 Las Mañanitas 🤠_ La Granja de Zenón(M4A_128K)_1.m4a" loop></audio>
+
+    <!-- Interactive Barn Doors (Overlay) -->
+    <div id="door-overlay">
+        <div class="door left-door"></div>
+        <div class="door right-door"></div>
+        
+        <div class="open-btn" onclick="openDoors()">
+            <span class="text-15">¡A<br>Jugar!</span>
+            <span class="text-abrir">Abrir</span>
+        </div>
+    </div>
+
+    <!-- Music Control -->
+    <div class="music-btn" id="music-btn" onclick="toggleMusic()">
+        🎵
+    </div>
+
+    <!-- Main Invitation Card -->
+    <div class="invitation-card">
+        
+        <div class="invite-text">¡Ven a celebrar en La Granja!</div>
+        
+        <h1 class="name">Matheo Abraham</h1>
+        <div class="surname">¡CUMPLE AÑOS!</div>
+
+        <div class="message">
+            ¡Prepárate para un día lleno de juegos, risas y diversión junto a Bartolito, la Vaca Lola y todos los amigos de la granja!
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Fiesta Details -->
+        <div class="event-section">
+            <div class="event-title">¡La Gran Fiesta!</div>
+            <div class="event-detail">Viernes, 20 de Septiembre</div>
+            <div class="event-detail" style="font-size: 0.95rem; color: #666;">(Lugar del evento)</div>
+            <div class="event-time">Hora: 4:00 PM</div>
+        </div>
+
+        <!-- Detalles (Badges) -->
+        <div class="badges-grid">
+            <div class="badge">
+                <span class="emoji">👕</span>
+                Ropa cómoda para jugar
+            </div>
+            <div class="badge">
+                <span class="emoji">🎁</span>
+                ¡Muchas ganas de divertirte!
+            </div>
+        </div>
+
+        <!-- RSVP -->
+        <a href="https://wa.me/584125662906?text=¡Hola!%20Confirmo%20mi%20asistencia%20al%20cumplea%C3%B1os%20de%20Matheo%20Abraham.%20¡Ah%C3%AD%20estaremos!" 
+           class="btn-rsvp" 
+           target="_blank">
+            ¡Confirmar Asistencia!
+        </a>
+
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+
+        // Función para abrir puertas de la granja
+        function openDoors() {
+            document.body.classList.add('doors-open');
+            document.body.classList.add('show-invitation');
+            
+            // Iniciar música
+            music.play().then(() => {
+                musicBtn.innerText = "⏸";
+            }).catch(error => {
+                console.log("Audio no pudo iniciar automáticamente:", error);
+                musicBtn.innerText = "▶";
+            });
+            
+            // Lluvia de confeti
+            setTimeout(createConfetti, 1000);
+
+            // Remover puertas del DOM para no bloquear clics
+            setTimeout(() => {
+                document.getElementById('door-overlay').style.display = 'none';
+            }, 2000);
+        }
+
+        // Función para alternar música
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicBtn.innerText = "⏸";
+            } else {
+                music.pause();
+                musicBtn.innerText = "▶";
+            }
+        }
+
+        // Función para crear confeti
+        function createConfetti() {
+            const colors = ['#E63946', '#2A9D8F', '#F4A261', '#ffcf33', '#7cd3f7'];
+            const confettiCount = 100;
+            
+            for(let i = 0; i < confettiCount; i++) {
+                let confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // Propiedades aleatorias
+                let left = Math.random() * 100;
+                let duration = Math.random() * 3 + 2; // 2s a 5s
+                let delay = Math.random() * 2;
+                let bg = colors[Math.floor(Math.random() * colors.length)];
+                let size = Math.random() * 8 + 6; // 6px a 14px
+                let type = Math.random() > 0.5 ? '50%' : '0'; // Círculos o cuadrados
+
+                confetti.style.left = left + 'vw';
+                confetti.style.animationDuration = duration + 's';
+                confetti.style.animationDelay = delay + 's';
+                confetti.style.backgroundColor = bg;
+                confetti.style.width = size + 'px';
+                confetti.style.height = size + 'px';
+                confetti.style.borderRadius = type;
+
+                document.body.appendChild(confetti);
+
+                // Limpiar confeti del DOM después de caer
+                setTimeout(() => {
+                    confetti.remove();
+                }, (duration + delay) * 1000);
+            }
+        }
+    </script>
+</body>
+</html>
